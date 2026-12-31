@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Money Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Serif+Display&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #F6F1E7;
+    color: #493F32;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    color: #514536;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.back {
+    color: #858477;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin: 28px 0 8px;
+}
+
+.subtitle {
+    color: #858477;
+    font-size: 13px;
+}
+
+.month-row {
+    margin-top: 28px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E4E0D6;
+    border-radius: 10px;
+    background: white;
+    color: #37372F;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.balance-card {
+    background: #EAE9DF;
+    padding: 24px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.balance-label {
+    color: #858477;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.balance {
+    font-size: 32px;
+    margin: 12px 0 20px;
+    font-weight: 500;
+}
+
+.summary {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.summary p {
+    color: #858477;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.summary h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.income { color: #78816B; }
+.expense { color: #B87970; }
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    margin-top: 20px;
+    border: 1px solid #EEEAE2;
+}
+
+.card h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.chart-area {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pie {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #EAE7DF;
+    position: relative;
+}
+
+.pie::after {
+    content: "";
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    background: white;
+    border-radius: 50%;
+    top: 39px;
+    left: 39px;
+}
+
+  .pie { margin-top: 20px;
+      }
+
+.legend {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field label {
+    font-size: 12px;
+    color: #858477;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.add-button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 25px;
+    background: #78816B;
+    color: white;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.type-switch {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.type-switch button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    background: #F1EFE9;
+    color: #777568;
+}
+
+.type-switch button.active {
+    background: #78816B;
+    color: white;
+}
+
+.type-switch button.active.out {
+    background: #B87970;
+}
+
+.small-button {
+    background: #F1EFE9;
+    color: #68685E;
+    border-radius: 20px;
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #EEEAE2;
+    padding: 15px 0;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.item-info {
+    color: #929083;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.item-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item-amount {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.delete-button {
+    color: #B87970;
+    background: none;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.empty {
+    text-align: center;
+    color: #99968A;
+    font-size: 13px;
+    padding: 25px 5px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 40, 32, 0.4);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #FDFCF9;
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+    border-radius: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.cancel-button {
+    background: #F1EFE9;
+    color: #68685E;
+}
+
+.save-edit-button {
+    background: #78816B;
+    color: white;
+}
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .full {
+            grid-column: auto;
+}
+}
+
+  /* My Little Goals & Monthly Budget */
+
+.goals-intro {
+    color: #8A806C;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    margin-top: -10px;
+}
+
+.goal-form {
+    background: #F5EFE3;
+    border: 1px solid #E9DFCE;
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.goal-card,
+.budget-card {
+    background: #FBF8F1;
+    border: 1px solid #E9E2D5;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.goal-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.goal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #514536;
+}
+
+.goal-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 27px;
+    color: #68745C;
+    margin-top: 12px;
+}
+
+.goal-progress,
+.budget-progress {
+    height: 9px;
+    background: #E7E0D3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+}
+
+.goal-progress-fill,
+.budget-progress-fill {
+    height: 100%;
+    background: #879078;
+    border-radius: 20px;
+}
+
+.budget-progress-fill.over {
+    background: #B87970;
+}
+
+.goal-note,
+.budget-note {
+    color: #8A806C;
+    font-size: 12px;
+}
+
+.goal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.goal-actions button {
+    background: #EDE8DC;
+    color: #68685E;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.goal-actions .goal-add {
+    background: #78816B;
+    color: white;
+}
+
+.goal-toggle {
+    background: #EDE8DC;
+    color: #68685E;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#goalsContent.hidden,
+#budgetContent.hidden {
+    display: none;
+}
+
+.budget-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #514536;
+}
+
+.budget-amounts {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.budget-status {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #78816B;
+}
+
+.budget-status.over {
+    color: #B87970;
+}
+
+.budget-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.budget-actions button {
+    background: #EDE8DC;
+    color: #68685E;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+#goalList,
+#budgetList {
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<a href="Dashboard.html" class="back">← Back to My Accounts</a>
+
+<h1 id="accountName">My Account</h1>
+<p class="subtitle">Your personal finance journal.</p>
+
+<div class="month-row">
+    <label class="subtitle">SELECT MONTH</label>
+    <input type="month" id="monthPicker">
+</div>
+
+<section class="balance-card">
+    <div class="balance-label">TOTAL BALANCE</div>
+    <div class="balance" id="balance">฿0.00</div>
+
+    <div class="summary">
+        <div>
+            <p>Income</p>
+            <h3 class="income" id="incomeTotal">฿0.00</h3>
+        </div>
+        <div>
+            <p>Expense</p>
+            <h3 class="expense" id="expenseTotal">฿0.00</h3>
+        </div>
+    </div>
+</section>
+
+<!-- My Little Goals -->
+
+<section class="card">
+    <div class="goal-top">
+        <div>
+            <h2>My Little Goals ♡</h2>
+            <p class="goals-intro">
+                Little by little, we get there.
+            </p>
+        </div>
+
+        <button type="button" id="toggleGoals"
+            class="goal-toggle">
+            − Hide
+        </button>
+    </div>
+
+    <div id="goalsContent">
+        <form id="goalForm" class="goal-form">
+            <div class="field">
+                <label>GOAL NAME</label>
+                <input type="text" id="goalName"
+                    placeholder="e.g. A New Camera 📷" required>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>TARGET AMOUNT (฿)</label>
+                <input type="number" id="goalTarget"
+                    placeholder="15000" min="0.01"
+                    step="0.01" required>
+            </div>
+
+            <button type="submit" class="add-button">
+                + Create New Goal
+            </button>
+        </form>
+
+        <div id="goalList"></div>
+    </div>
+</section>
+
+<!-- Monthly Budget -->
+
+<section class="card">
+    <div class="goal-top">
+        <div>
+            <h2>Monthly Budget ♡</h2>
+            <p class="goals-intro">
+                Spend mindfully, save happily.
+            </p>
+        </div>
+
+        <button type="button" id="toggleBudget"
+            class="goal-toggle">
+            − Hide
+        </button>
+    </div>
+
+    <div id="budgetContent">
+        <form id="budgetForm" class="goal-form" novalidate>
+            <div class="field">
+                <label>CATEGORY</label>
+                <select id="budgetCategory" required></select>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>MONTHLY BUDGET (฿)</label>
+                <input type="number" id="budgetAmount"
+                    placeholder="2000" min="0.01"
+                    step="0.01" required>
+            </div>
+
+            <button type="submit" class="add-button">
+                + Set Category Budget
+            </button>
+        </form>
+
+        <div id="budgetList"></div>
+    </div>
+</section>
+
+<!-- Expense Overview -->
+
+<section class="card">
+    <h2>Expense Overview</h2>
+
+    <div class="chart-area">
+        <div class="pie" id="pieChart"></div>
+        <div class="legend" id="legend"></div>
+    </div>
+</section>
+<section class="card">
+    <div class="type-switch">
+        <button id="incomeTab" class="active" onclick="setType('income')">
+            + Income
+        </button>
+        <button id="expenseTab" onclick="setType('expense')">
+            − Expense
+        </button>
+    </div>
+
+    <form id="transactionForm">
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>Amount (THB ฿)</label>
+                <input type="number" id="amount"
+                    placeholder="0.00" min="0.01"
+                    step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label>Category</label>
+                <select id="category"></select>
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="field full">
+                <label>Description</label>
+                <input type="text" id="description"
+                    placeholder="What did you spend on?">
+            </div>
+
+        </div>
+
+        <button type="submit" class="add-button">
+            Save Transaction
+        </button>
+    </form>
+
+    <button class="small-button" onclick="addCategory()"
+        style="margin-top:12px">
+        + Add Custom Category
+    </button>
+
+<section class="card">
+    <h2>Transaction History</h2>
+
+    <div class="form-grid" style="margin-bottom:18px">
+        <div class="field">
+            <label>TYPE</label>
+            <select id="typeFilter">
+                <option value="all">All Transactions</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>CATEGORY</label>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="history"></div>
+</section>
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <h2>Edit Transaction</h2>
+
+        <form id="editForm">
+            <div class="field">
+                <label>Transaction Type</label>
+                <select id="editType">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>Amount (THB ฿)</label>
+                <input type="number" id="editAmount"
+                    min="0.01" step="0.01" required>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>Category</label>
+                <select id="editCategory"></select>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>Date</label>
+                <input type="date" id="editDate" required>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+                <label>Description</label>
+                <input type="text" id="editDescription">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button"
+                    class="cancel-button"
+                    onclick="closeEdit()">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    class="save-edit-button">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</main>
+
+<script>
+
+
+const selectedId = localStorage.getItem("selectedFolderId");
+
+const folders = JSON.parse(localStorage.getItem("moneyFolders") || "[]");
+const folder = folders.find(item => item.id === Number(selectedId));
+
+document.getElementById("accountName").textContent =
+    folder ? folder.name : "Account not found";
+
+const storageKey = "moneyTransactions_" + selectedId;
+const categoryKey = "moneyCategories_" + selectedId;
+const budgetStorageKey = "moneyBudgets_" + selectedId;
+const goalsKey = "moneyGoals_" + selectedId;
+
+let transactions = JSON.parse(localStorage.getItem(storageKey) || "[]");
+let categories = JSON.parse(
+    localStorage.getItem(categoryKey) ||
+    JSON.stringify([
+        "Food & Drinks", "Shopping", "Transport",
+        "Bills", "Entertainment", "Health", "Other"
+    ])
+);
+let budgets = JSON.parse(localStorage.getItem(budgetStorageKey) || "{}");
+let goals = JSON.parse(localStorage.getItem(goalsKey) || "[]");
+
+let currentType = "income";
+let editingId = null;
+
+const monthPicker = document.getElementById("monthPicker");
+const today = new Date();
+
+const todayString =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0");
+
+monthPicker.value = todayString;
+
+document.getElementById("date").value =
+    todayString + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+// ---------- Storage ----------
+
+function saveData() {
+    localStorage.setItem(storageKey, JSON.stringify(transactions));
+    localStorage.setItem(categoryKey, JSON.stringify(categories));
+}
+
+function saveBudgets() {
+    localStorage.setItem(budgetStorageKey, JSON.stringify(budgets));
+}
+
+function saveGoals() {
+    localStorage.setItem(goalsKey, JSON.stringify(goals));
+}
+
+// ---------- Helpers ----------
+
+function money(value) {
+    return "฿" + Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// ---------- Categories ----------
+
+function renderCategories() {
+    document.getElementById("category").innerHTML =
+        categories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("");
+}
+
+function renderBudgetCategories() {
+    document.getElementById("budgetCategory").innerHTML =
+        categories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("");
+}
+
+function renderCategoryFilter() {
+    const select = document.getElementById("categoryFilter");
+    const current = select.value;
+
+    const allCategories = [...new Set([
+        ...categories,
+        ...transactions.map(item => item.category)
+    ])];
+
+    select.innerHTML = `
+        <option value="all">All Categories</option>
+        ${allCategories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("")}
+    `;
+
+    select.value = allCategories.includes(current) ? current : "all";
+    renderBudgetCategories();
+}
+
+function addCategory() {
+    const name = prompt("Enter a new category name:");
+
+    if (name === null) return;
+
+    if (!name.trim()) {
+        alert("Please enter a category name.");
+        return;
+    }
+
+    if (categories.includes(name.trim())) {
+        alert("This category already exists.");
+        return;
+    }
+
+    categories.push(name.trim());
+
+    saveData();
+    renderCategories();
+    renderCategoryFilter();
+}
+
+// ---------- Transaction Type ----------
+
+function setType(type) {
+    currentType = type;
+
+    document.getElementById("incomeTab").className =
+        type === "income" ? "active" : "";
+
+    document.getElementById("expenseTab").className =
+        type === "expense" ? "active out" : "";
+
+    renderCategories();
+}
+
+// ---------- Transactions ----------
+
+document.getElementById("transactionForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!folder) {
+        alert("Account not found.");
+        return;
+    }
+
+    const amount = Number(document.getElementById("amount").value);
+    const category = document.getElementById("category").value;
+    const date = document.getElementById("date").value;
+    const description =
+        document.getElementById("description").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0 || !date) {
+        alert("Please enter a valid amount and date.");
+        return;
+    }
+
+    transactions.push({
+        id: Date.now(),
+        type: currentType,
+        amount,
+        category,
+        date,
+        description
+    });
+
+    saveData();
+    this.reset();
+
+    document.getElementById("date").value =
+        todayString + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    renderAll();
+});
+
+function deleteTransaction(id) {
+    if (!confirm("Delete this transaction?")) return;
+
+    transactions = transactions.filter(item => item.id !== id);
+
+    saveData();
+    renderAll();
+}
+
+// ---------- Edit Transaction ----------
+
+function editTransaction(id) {
+    const item = transactions.find(t => t.id === id);
+    if (!item) return;
+
+    editingId = id;
+
+    document.getElementById("editType").value = item.type;
+    document.getElementById("editAmount").value = item.amount;
+    document.getElementById("editDate").value = item.date;
+    document.getElementById("editDescription").value =
+        item.description || "";
+
+    document.getElementById("editCategory").innerHTML =
+        categories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("");
+
+    document.getElementById("editCategory").value = item.category;
+    document.getElementById("editModal").classList.add("show");
+}
+
+function closeEdit() {
+    document.getElementById("editModal").classList.remove("show");
+    editingId = null;
+}
+
+document.getElementById("editForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const item = transactions.find(t => t.id === editingId);
+    if (!item) return;
+
+    const amount = Number(document.getElementById("editAmount").value);
+    const date = document.getElementById("editDate").value;
+
+    if (!Number.isFinite(amount) || amount <= 0 || !date) {
+        alert("Please enter a valid amount and date.");
+        return;
+    }
+
+    item.type = document.getElementById("editType").value;
+    item.amount = amount;
+    item.category = document.getElementById("editCategory").value;
+    item.date = date;
+    item.description =
+        document.getElementById("editDescription").value.trim();
+
+    saveData();
+    closeEdit();
+    renderAll();
+});
+
+// ---------- Goals ----------
+
+document.getElementById("goalForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("goalName").value.trim();
+    const target = Number(document.getElementById("goalTarget").value);
+
+    if (!name || !Number.isFinite(target) || target <= 0) {
+        alert("Please enter a valid goal and target amount.");
+        return;
+    }
+
+    goals.push({
+        id: Date.now(),
+        name,
+        target,
+        saved: 0
+    });
+
+    saveGoals();
+    this.reset();
+    renderGoals();
+});
+
+function renderGoals() {
+    const list = document.getElementById("goalList");
+
+    if (goals.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                No savings goals yet.<br>
+                Create your first little dream! ♡
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = goals.map(goal => {
+        const percent = Math.min(100, goal.saved / goal.target * 100);
+        const remaining = Math.max(0, goal.target - goal.saved);
+
+        return `
+            <div class="goal-card">
+                <div class="goal-top">
+                    <div class="goal-name">${escapeHTML(goal.name)}</div>
+                    <span class="goal-note">${percent.toFixed(1)}%</span>
+                </div>
+
+                <div class="goal-amount">${money(goal.saved)}</div>
+                <div class="goal-note">of ${money(goal.target)}</div>
+
+                <div class="goal-progress">
+                    <div class="goal-progress-fill"
+                        style="width:${percent}%"></div>
+                </div>
+
+                <div class="goal-note">
+                    ${remaining > 0
+                        ? money(remaining) + " left · Keep going!"
+                        : "Goal completed! Congratulations ♡"}
+                </div>
+
+                <div class="goal-actions">
+                    <button class="goal-add"
+                        onclick="addToGoal(${goal.id})">
+                        + Add Savings
+                    </button>
+                    <button onclick="editGoal(${goal.id})">Edit</button>
+                    <button onclick="deleteGoal(${goal.id})">Delete</button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function addToGoal(id) {
+    const goal = goals.find(item => item.id === id);
+    if (!goal) return;
+
+    const input = prompt("How much would you like to save?");
+    if (input === null) return;
+
+    const amount = Number(input);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+    }
+
+    goal.saved += amount;
+    saveGoals();
+    renderGoals();
+
+    if (goal.saved >= goal.target) {
+        alert("Congratulations! You reached your savings goal! ♡");
+    }
+}
+
+function editGoal(id) {
+    const goal = goals.find(item => item.id === id);
+    if (!goal) return;
+
+    const name = prompt("Edit goal name:", goal.name);
+    if (name === null) return;
+
+    if (!name.trim()) {
+        alert("Goal name cannot be empty.");
+        return;
+    }
+
+    const input = prompt("Edit target amount:", goal.target);
+    if (input === null) return;
+
+    const target = Number(input);
+
+    if (!Number.isFinite(target) || target <= 0) {
+        alert("Please enter a valid target amount.");
+        return;
+    }
+
+    goal.name = name.trim();
+    goal.target = target;
+
+    saveGoals();
+    renderGoals();
+}
+
+function deleteGoal(id) {
+    if (!confirm("Delete this savings goal?")) return;
+
+    goals = goals.filter(item => item.id !== id);
+
+    saveGoals();
+    renderGoals();
+}
+
+// ---------- Monthly Budget ----------
+
+document.getElementById("budgetForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const category =
+        document.getElementById("budgetCategory").value;
+
+    const amount =
+        Number(document.getElementById("budgetAmount").value);
+
+    const month = monthPicker.value;
+
+    if (!category || !Number.isFinite(amount) || amount <= 0 || !month) {
+        alert("Please enter a valid budget.");
+        return;
+    }
+
+    if (!budgets[month]) {
+        budgets[month] = {};
+    }
+
+    budgets[month][category] = amount;
+
+    saveBudgets();
+    this.reset();
+
+    renderBudgetCategories();
+    renderBudget();
+});
+
+function renderBudget() {
+    const list = document.getElementById("budgetList");
+    const month = monthPicker.value;
+    const monthlyBudgets = budgets[month] || {};
+    const entries = Object.entries(monthlyBudgets);
+
+    if (entries.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                No budgets set for this month yet.<br>
+                Start with a little plan! ♡
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = entries.map(([category, limit]) => {
+        const spent = transactions
+            .filter(item =>
+                item.date.startsWith(month) &&
+                item.type === "expense" &&
+                item.category === category
+            )
+            .reduce((sum, item) => sum + item.amount, 0);
+
+        const percent = spent / limit * 100;
+        const progress = Math.min(100, percent);
+        const remaining = limit - spent;
+        const over = spent > limit;
+
+        return `
+            <div class="budget-card">
+                <div class="goal-top">
+                    <div class="budget-name">${escapeHTML(category)}</div>
+                    <div class="budget-note">${percent.toFixed(1)}%</div>
+                </div>
+
+                <div class="budget-amounts">
+                    <span>Spent: ${money(spent)}</span>
+                    <span>Budget: ${money(limit)}</span>
+                </div>
+
+                <div class="budget-progress">
+                    <div class="budget-progress-fill ${over ? "over" : ""}"
+                        style="width:${progress}%"></div>
+                </div>
+
+                <div class="budget-status ${over ? "over" : ""}">
+                    ${over
+                        ? "Over budget by " + money(Math.abs(remaining)) + "!"
+                        : money(remaining) + " remaining · Keep it up! ♡"}
+                </div>
+
+                <div class="budget-actions">
+                    <button onclick="deleteBudget('${escapeHTML(category)}')">
+                        Remove Budget
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function deleteBudget(category) {
+    const month = monthPicker.value;
+
+    if (!confirm("Remove this category budget?")) return;
+
+    if (budgets[month]) {
+        delete budgets[month][category];
+    }
+
+    saveBudgets();
+    renderBudget();
+}
+
+// ---------- Chart ----------
+
+function renderChart(monthly, total) {
+    const chart = document.getElementById("pieChart");
+    const legend = document.getElementById("legend");
+
+    const grouped = {};
+
+    monthly.filter(item => item.type === "expense")
+        .forEach(item => {
+            grouped[item.category] =
+                (grouped[item.category] || 0) + item.amount;
+        });
+
+    const entries = Object.entries(grouped);
+
+    const colors = [
+        "#78816B", "#C9A77B", "#B87970", "#8799A0",
+        "#B4A4B8", "#D0B8A0", "#A5A18E", "#718A7C"
+    ];
+
+    if (entries.length === 0 || total === 0) {
+        chart.style.background = "#EAE7DF";
+        legend.innerHTML =
+            '<div class="empty">No expenses this month yet.</div>';
+        return;
+    }
+
+    let current = 0;
+    const segments = [];
+
+    entries.forEach(([name, value], index) => {
+        const start = current;
+        current += value / total * 100;
+
+        segments.push(
+            `${colors[index % colors.length]} ${start}% ${current}%`
+        );
+    });
+
+    chart.style.background =
+        `conic-gradient(${segments.join(", ")})`;
+
+    legend.innerHTML = entries.map(([name, value], index) => `
+        <div class="legend-item">
+            <span class="dot"
+                style="background:${colors[index % colors.length]}"></span>
+            <span>${escapeHTML(name)}: ${money(value)}</span>
+        </div>
+    `).join("");
+}
+
+// ---------- History ----------
+
+function renderHistory(monthly) {
+    const history = document.getElementById("history");
+
+    const selectedCategory =
+        document.getElementById("categoryFilter").value;
+
+    const selectedType =
+        document.getElementById("typeFilter").value;
+
+    const filtered = monthly.filter(item => {
+        const matchCategory =
+            selectedCategory === "all" ||
+            item.category === selectedCategory;
+
+        const matchType =
+            selectedType === "all" ||
+            item.type === selectedType;
+
+        return matchCategory && matchType;
+    });
+
+    const sorted = [...filtered].sort((a, b) =>
+        b.date.localeCompare(a.date) || b.id - a.id
+    );
+
+    if (sorted.length === 0) {
+        history.innerHTML =
+            '<div class="empty">No transactions this month yet.</div>';
+        return;
+    }
+
+    history.innerHTML = sorted.map(item => `
+        <div class="history-item">
+            <div>
+                <div class="item-name">${escapeHTML(item.category)}</div>
+                <div class="item-info">
+                    ${escapeHTML(item.date)}
+                    ${item.description
+                        ? " · " + escapeHTML(item.description)
+                        : ""}
+                </div>
+            </div>
+
+            <div class="item-right">
+                <div class="item-amount"
+                    style="color:${item.type === "income" ? "#78816B" : "#B87970"}">
+                    ${item.type === "income" ? "+" : "−"}${money(item.amount)}
+                </div>
+
+                <button class="delete-button"
+                    onclick="editTransaction(${item.id})"
+                    style="color:#78816B; margin-right:10px">
+                    Edit
+                </button>
+
+                <button class="delete-button"
+                    onclick="deleteTransaction(${item.id})">
+                    Delete
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+// ---------- Main Refresh ----------
+
+function renderAll() {
+    const month = monthPicker.value;
+
+    const monthly = transactions.filter(item =>
+        item.date.startsWith(month)
+    );
+
+    const incomes = monthly
+        .filter(item => item.type === "income")
+        .reduce((sum, item) => sum + item.amount, 0);
+
+    const expenses = monthly
+        .filter(item => item.type === "expense")
+        .reduce((sum, item) => sum + item.amount, 0);
+
+    document.getElementById("balance").textContent =
+        money(incomes - expenses);
+
+    document.getElementById("incomeTotal").textContent =
+        money(incomes);
+
+    document.getElementById("expenseTotal").textContent =
+        money(expenses);
+
+    renderChart(monthly, expenses);
+    renderHistory(monthly);
+    renderBudget();
+}
+
+// ---------- Hide / Show ----------
+
+function setupToggle(buttonId, contentId, storageName) {
+    const button = document.getElementById(buttonId);
+    const content = document.getElementById(contentId);
+
+    let hidden = localStorage.getItem(storageName) === "true";
+
+    function update() {
+        content.classList.toggle("hidden", hidden);
+        button.textContent = hidden ? "+ Show" : "− Hide";
+    }
+
+    button.addEventListener("click", function() {
+        hidden = !hidden;
+        localStorage.setItem(storageName, String(hidden));
+        update();
+    });
+
+    update();
+}
+
+// ---------- Event Listeners & Initial Display ----------
+
+monthPicker.addEventListener("change", renderAll);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change", renderAll);
+
+document.getElementById("typeFilter")
+    .addEventListener("change", renderAll);
+
+renderCategories();
+renderCategoryFilter();
+renderBudgetCategories();
+
+renderGoals();
+renderAll();
+
+setupToggle("toggleGoals", "goalsContent", "goalsHidden");
+setupToggle("toggleBudget", "budgetContent", "budgetHidden");
+
+  
+</script>
+
+</body>
+    </html>

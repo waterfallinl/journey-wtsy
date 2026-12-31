@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Money Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Serif+Display&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: #F6F1E7;
+            color: #493F32;
+            font-family: 'Nunito Sans', sans-serif;
+        }
+        .welcome {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .subtitle {
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #8A806C;
+        }
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            font-weight: 400;
+            color: #514536;
+            margin: 18px 0;
+        }
+        .description {
+            font-family: 'Cormorant Garamond', serif;
+            color: #8A806C;
+            font-size: 22px;
+        }
+        .start-button {
+            margin-top: 25px;
+            background-color: #78816B;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .start-button:hover {
+            background-color: #626D55;
+        }
+    </style>
+</head>
+<body>
+    <main class="welcome">
+        <p class="subtitle">
+            YOUR PERSONAL FINANCE JOURNAL
+        </p>
+        <h1>My Money Journal.</h1>
+        <p class="description">
+            Keep track of your little expenses.
+        </p>
+        <a href="dashboard.html" class="start-button">
+            Let's get started →
+        </a>
+    </main>
+</body>
+</html>

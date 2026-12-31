@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Accounts - My Money Journal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Serif+Display&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+    margin: 0;
+    background: #F6F1E7;
+    color: #493F32;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .subtitle {
+            color: #858477;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #858477;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .add-button {
+            background: #78816B;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .folder-area {
+            margin-top: 45px;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .folder {
+            background: #FFFFFF;
+            border: 1px solid #E9E6DD;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .folder-icon {
+            font-size: 28px;
+        }
+
+        .folder h3 {
+            font-size: 17px;
+            font-weight: 500;
+            margin: 15px 0 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .folder p {
+            color: #858477;
+            font-size: 12px;
+        }
+
+        .folder-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .folder-actions button {
+            background: #F1EFE9;
+            color: #66685D;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #99968A;
+            font-size: 14px;
+            text-align: center;
+            padding: 55px 15px;
+            border: 1px dashed #D8D4C9;
+            border-radius: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 40px;
+            color: #858477;
+            text-decoration: none;
+            font-size: 13px;
+        }
+      /* French Vintage Typography */
+
+h1, h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    color: #514536;
+}
+
+h1 {
+    font-size: 46px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+.subtitle {
+    font-family: 'Nunito Sans', sans-serif;
+    color: #8A806C;
+    letter-spacing: 3px;
+}
+
+.description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #8A806C;
+}
+
+.folder h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #514536;
+}
+
+.folder p {
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.back {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+      
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="top">
+            <div>
+                <p class="subtitle">YOUR PERSONAL FINANCE SPACE</p>
+                <h1>My Accounts.</h1>
+                <p class="description">
+                    Keep your money organized, one folder at a time.
+                </p>
+            </div>
+
+            <button class="add-button" onclick="addFolder()">
+                + New Folder
+            </button>
+        </div>
+
+        <section class="folder-area">
+            <h2>My Folders</h2>
+            <div class="folder-grid" id="folderGrid"></div>
+        </section>
+
+        <a href="index.html" class="back">
+            ← Back to Welcome
+        </a>
+
+    </main>
+
+    <script>
+        // Load saved folders
+        let folders = JSON.parse(
+            localStorage.getItem("moneyFolders") || "[]"
+        );
+
+        // Save folders
+        function saveFolders() {
+            localStorage.setItem(
+                "moneyFolders",
+                JSON.stringify(folders)
+            );
+        }
+
+        // Create a new folder
+        function addFolder() {
+            const name = prompt("Enter your folder name:");
+
+            if (name === null) return;
+
+            if (name.trim() === "") {
+                alert("Please enter a folder name.");
+                return;
+            }
+
+            folders.push({
+                id: Date.now(),
+                name: name.trim()
+            });
+
+            saveFolders();
+            renderFolders();
+        }
+
+        // Rename folder
+        function renameFolder(id) {
+            const folder = folders.find(item => item.id === id);
+
+            const newName = prompt(
+                "Enter a new folder name:",
+                folder.name
+            );
+
+            if (newName === null) return;
+
+            if (newName.trim() === "") {
+                alert("Folder name cannot be empty.");
+                return;
+            }
+
+            folder.name = newName.trim();
+
+            saveFolders();
+            renderFolders();
+        }
+
+        // Delete folder
+        function deleteFolder(id) {
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this folder?"
+            );
+
+            if (!confirmDelete) return;
+
+            folders = folders.filter(item => item.id !== id);
+
+            saveFolders();
+            renderFolders();
+        }
+
+        // Display folders
+        function renderFolders() {
+            const grid = document.getElementById("folderGrid");
+
+            if (folders.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty">
+                        No folders yet.<br>
+                        Create your first account folder!
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = folders.map(folder => `
+                <div class="folder">
+                    <div class="folder-icon">📁</div>
+
+                    <h3>${escapeHTML(folder.name)}</h3>
+
+                    <p>Personal account</p>
+
+                    <div class="folder-actions">
+                        <button onclick="renameFolder(${folder.id})">
+                            Rename
+                        </button>
+
+                        <button onclick="deleteFolder(${folder.id})">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Display folder names safely
+        function escapeHTML(text) {
+            return text.replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        // Show saved folders when opening the page
+        function renderFolders() {
+    const grid = document.getElementById("folderGrid");
+
+    if (folders.length === 0) {
+        grid.innerHTML = `
+            <div class="empty">
+                No folders yet.<br>
+                Create your first account folder!
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = folders.map(folder => `
+        <div class="folder">
+            <div class="folder-icon">📁</div>
+
+            <h3>${escapeHTML(folder.name)}</h3>
+
+            <p>Personal account</p>
+
+            <div class="folder-actions">
+
+                <button onclick="openFolder(${folder.id})">
+                    Open
+                </button>
+
+                <button onclick="renameFolder(${folder.id})">
+                    Rename
+                </button>
+
+                <button onclick="deleteFolder(${folder.id})">
+                    Delete
+                </button>
+
+            </div>
+        </div>
+    `).join("");
+}
+
+      function openFolder(id) {
+    localStorage.setItem("selectedFolderId", id);
+
+    window.location.href = "account.html";
+}
+      // Show saved folders when opening Dashboard
+renderFolders();
+    </script>
+
+</body>
+</html>
+
